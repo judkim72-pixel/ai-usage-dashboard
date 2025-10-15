@@ -55,12 +55,52 @@ fig.update_layout(
 st.plotly_chart(fig, use_container_width=True)
 
 # ---------------------------
-# AI 유형별 상위 직업군 TOP5 표시
+# AI 유형별 상위 직업군 TOP5
 # ---------------------------
 st.subheader("🏆 AI 유형별 상위 직업군 TOP 5")
-
 selected_ai_type = st.selectbox("AI 유형을 선택하세요:", ["LLM", "Vision", "Speech", "Code", "Recommendation"])
-
 top5 = df[["직업군", selected_ai_type]].sort_values(by=selected_ai_type, ascending=False).head(5)
 top5["사용 비율(%)"] = (top5[selected_ai_type] * 100).round(1)
 st.table(top5[["직업군", "사용 비율(%)"]])
+
+# ---------------------------
+# 5대 AI 활용 유형 분류표 (범례)
+# ---------------------------
+st.markdown("---")
+st.subheader("📘 AI 활용 유형 5대 분류 기준 (정의 및 예시)")
+
+legend_data = {
+    "분류 코드": ["LLM (Large Language Model)", "Vision", "Speech / Audio", "Code / Logic", "Recommendation / Insight"],
+    "정의": [
+        "자연어 이해·생성·요약·분석 중심의 AI",
+        "시각적 콘텐츠(이미지, 동영상 등) 생성·해석 AI",
+        "음성 인식, 합성, 음악 생성 등 오디오 기반 AI",
+        "코드 작성·데이터분석·논리 자동화 중심 AI",
+        "추천·분석·의사결정 보조형 AI"
+    ],
+    "예시 도구 / 기술": [
+        "ChatGPT, Claude, Gemini, Perplexity, Copilot Chat",
+        "Midjourney, Runway, DALL·E, Firefly, Sora",
+        "Whisper, ElevenLabs, Suno, Descript",
+        "GitHub Copilot, Replit, Tabnine, Databricks AI",
+        "Palantir, Salesforce Einstein, Amazon AI, Gemini for BI"
+    ],
+    "주로 사용하는 직업군": [
+        "기획자, 연구자, 법률, 교육자, 마케터, 경영자",
+        "디자이너, 건축가, 제조 엔지니어, 의료(영상 판독)",
+        "미디어, 교육, 상담, 고객지원",
+        "개발자, IT운영, 데이터사이언티스트",
+        "마케팅, 영업, HR, 공공행정, 물류"
+    ]
+}
+
+legend_df = pd.DataFrame(legend_data)
+st.dataframe(legend_df, use_container_width=True)
+
+st.markdown("""
+> **근거 출처**  
+> - OECD AI Systems Taxonomy (2024): 언어·시각·음성·코드·예측/추천 5대 기능군 정의  
+> - McKinsey AI Capabilities Framework (2025): 기업 내 AI 적용 영역 분류  
+> - PwC AI Jobs Barometer (2025): 직무별 활용 기술 5축 구분  
+> - Anthropic Economic Index (2025): 실제 직무별 모델 활용 데이터 기반 연구
+""")
